@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: harnessai-sandbox
+  labels:
+    app: harnessai-sandbox
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: harnessai-sandbox
+  template:
+    metadata:
+      labels:
+        app: harnessai-sandbox
+    spec:
+      containers:
+      - name: sandbox
+        image: harnessai-sandbox:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8001
+        env:
+        - name: PORT
+          value: "8001"
+        volumeMounts:
+        - name: docker-socket
+          mountPath: /var/run/docker.sock
+      volumes:
+      - name: docker-socket
+        hostPath:
+          path: /var/run/docker.sock
+          type: Socket
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: harnessai-sandbox
+spec:
+  type: ClusterIP
+  selector:
+    app: harnessai-sandbox
+  ports:
+  - port: 8001
+    targetPort: 8001

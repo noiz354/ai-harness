@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-cxx-app
+  labels:
+    app: hello-cxx-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hello-cxx-app
+  template:
+    metadata:
+      labels:
+        app: hello-cxx-app
+    spec:
+      containers:
+      - name: hello-cxx-app
+        image: hello-cxx-app:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8000

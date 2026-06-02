@@ -1,0 +1,43 @@
+# Virtual Environments
+.venv/
+venv/
+ENV/
+
+# Python Caching & Compilation
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Python Packaging & Setup Artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+
+# Compiled C++ Extensions & Build Files
+*.so
+*.dylib
+*.dll
+*.pyd
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Go Binaries
+harnessai/gateway
+
+# Local Development Binaries
+minikube-linux-amd64
+
+# Editor / IDE configurations
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# System Files
+.DS_Store
+Thumbs.db
